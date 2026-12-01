@@ -752,5 +752,6 @@
 		"সোমবার",
 		"হেমন্ত"
 	],
-	"cSpell.ignoreWords": ["ssrcipts"]
+	"cSpell.ignoreWords": ["ssrcipts"],
+	"js/ts.tsdk.path": "node_modules/typescript"
 }
