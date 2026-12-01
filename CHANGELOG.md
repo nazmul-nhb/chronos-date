@@ -341,4 +341,4 @@ _No notable changes._
 
 ## [v1.0.0](https://github.com/nazmul-nhb/chronos-date/releases/tag/v1.0.0) — 2026-05-10
 
-* \[[`2a1dbad3b6`](https://github.com/chronos-date/chronos-date/commit/2a1dbad3b6)] - 🚀 init(project): initialized the project with existing codes from `nhb-toolbox` (Nazmul Hassan)
+* \[[`2a1dbad3b6`](https://github.com/nazmul-nhb/chronos-date/commit/2a1dbad3b6)] - 🚀 init(project): initialized the project with existing codes from `nhb-toolbox` (Nazmul Hassan)

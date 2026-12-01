@@ -1074,7 +1074,7 @@ export class Chronos<Tz extends ChronosTimeZone = 'System'> {
 
 	/**
 	 * @instance Returns a new `Chronos` instance with the specified units added.
-	 * @param units The units to add (e.g., `{ days: 1, hours: 1 }`).
+	 * @param units The units to add (e.g., `{ day: 1, hour: 1 }`).
 	 * @throws - {@link TypeError} If the provided units/values are invalid.
 	 * @remarks Internally uses {@link addDate} to add the units.
 	 */
