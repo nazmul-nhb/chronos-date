@@ -4,6 +4,15 @@ All notable changes to **chronos-date** will be documented in this file.
 
 > Auto-generated from git history using [changelog-maker](https://github.com/nodejs/changelog-maker).
 
+## [v2.6.0](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.6.0) — 2026-12-07
+
+[Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.5.8...v2.6.0)
+
+* \[[`d15aeba1a3`](https://github.com/nazmul-nhb/chronos-date/commit/d15aeba1a3)] - 📚 docs(global): updated docs for global methods (Nazmul Hassan)
+* \[[`7822653175`](https://github.com/nazmul-nhb/chronos-date/commit/7822653175)] - ✨ feat(global): added `add` and `format` methods to global `Date` using import path: 'chronos-date/global' (Nazmul Hassan)
+* \[[`21cc706763`](https://github.com/nazmul-nhb/chronos-date/commit/21cc706763)] - 🛠️ chore(configs): updated biome configs and synced changelogs (Nazmul Hassan)
+* \[[`046bad038a`](https://github.com/nazmul-nhb/chronos-date/commit/046bad038a)] - 📚 docs: updated CHANGELOG.md for v2.5.8 (github-actions\[bot])
+
 ## [v2.5.8](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.5.8) — 2026-12-01
 
 [Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.5.4...v2.5.8)
