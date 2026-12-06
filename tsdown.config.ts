@@ -3,6 +3,7 @@ import { defineConfig } from 'tsdown';
 export default defineConfig({
 	entry: [
 		'src/index.ts',
+		'src/global.ts',
 		'src/guards.ts',
 		'src/utils/index.ts',
 		'src/types/index.ts',

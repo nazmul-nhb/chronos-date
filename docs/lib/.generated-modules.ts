@@ -3,6 +3,7 @@
 
 import * as ChronosDate from 'chronos-date';
 import * as Constants from 'chronos-date/constants';
+import * as Global from 'chronos-date/global';
 import * as Guards from 'chronos-date/guards';
 import * as PluginsBanglaPlugin from 'chronos-date/plugins/banglaPlugin';
 import * as PluginsBusinessPlugin from 'chronos-date/plugins/businessPlugin';
@@ -25,6 +26,7 @@ type ChronosModule = 'chronos-date' | `chronos-date/${string}`;
 export const MODULES: Record<ChronosModule, unknown> = {
 	'chronos-date': ChronosDate,
 	'chronos-date/constants': Constants,
+	'chronos-date/global': Global,
 	'chronos-date/guards': Guards,
 	'chronos-date/plugins/banglaPlugin': PluginsBanglaPlugin,
 	'chronos-date/plugins/businessPlugin': PluginsBusinessPlugin,

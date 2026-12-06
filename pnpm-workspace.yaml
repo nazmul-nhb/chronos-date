@@ -12,10 +12,16 @@ minimumReleaseAgeExclude:
 
 minimumReleaseAge: 120
 
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-
 peerDependencyRules:
   allowedVersions:
     typescript: "7"
+
+permissions:
+  ai:
+    skills: true
+  tsdown:
+    skills: true
+
+skills:
+  dirs:
+    - .agents/skills
