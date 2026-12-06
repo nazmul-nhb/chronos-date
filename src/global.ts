@@ -12,10 +12,10 @@ declare global {
 		 * @param units Units to add to the current date instance.
 		 * @returns A new instance of Date object with the added units.
 		 *
-		 * @throws - {@link TypeError} If the provided date is invalid or units/values are invalid.
+		 * @throws - {@link TypeError} If the date instance is invalid or provided units/values are invalid.
 		 *
 		 * @remarks
-		 * - This method creates a {@link Date new Date} object and does not modify the original {@link Date} object if provided one.
+		 * - This method creates a {@link Date new Date} object and does not modify the original {@link Date} object.
 		 *
 		 * @example
 		 * ```ts

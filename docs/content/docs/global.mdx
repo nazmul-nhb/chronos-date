@@ -1,0 +1,196 @@
+---
+title: Global
+description: Inject select methods into the native Date prototype for convenient usage.
+icon: Globe
+---
+
+## Overview
+
+The `chronos-date/global` module extends the native JavaScript `Date.prototype` with select utility methods and augments TypeScript's global `Date` interface for full type safety and IntelliSense.
+
+This allows you to manipulate and format native `Date` instances directly without wrapping them in a `Chronos` instance or importing individual utility functions everywhere.
+
+## Import
+
+Import `chronos-date/global` once at your application entry point (e.g., `main.ts` or `index.ts`):
+
+```ts
+// ESM
+import "chronos-date/global";
+
+// CommonJS
+require("chronos-date/global");
+```
+
+<Callout type="info" title="Prototype Augmentation & TypeScript">
+Importing `chronos-date/global` automatically augments the global `Date` interface in TypeScript, so each method is typed on all `Date` instances across your project. Each method is fully type-safe, with proper parameter and return types, and includes IntelliSense support in editors like VSCode.
+</Callout>
+
+---
+
+## Currently Injected Methods
+
+### add(units)
+
+Adds one or more time units (`year`, `month`, `week`, `day`, `hour`, `minute`, `second`, `millisecond`) to the current `Date` instance, returning a **new `Date` object** without mutating the original.
+
+Powered by [`addDate`](/docs/utils/add-date).
+
+#### Signature
+
+```ts
+interface Date {
+  add(units: UnitWithValue): Date;
+}
+```
+
+#### Parameters
+
+| Name    | Type            | Description                                                                             |
+| ------- | --------------- | --------------------------------------------------------------------------------------- |
+| `units` | `UnitWithValue` | An object specifying which time units to add. At least one unit-value pair is required. |
+
+##### `UnitWithValue` Properties
+
+| Property      | Type      | Description                    |
+| ------------- | --------- | ------------------------------ |
+| `year`        | `Numeric` | Number of years to add.        |
+| `month`       | `Numeric` | Number of months to add.       |
+| `week`        | `Numeric` | Number of weeks to add.        |
+| `day`         | `Numeric` | Number of days to add.         |
+| `hour`        | `Numeric` | Number of hours to add.        |
+| `minute`      | `Numeric` | Number of minutes to add.      |
+| `second`      | `Numeric` | Number of seconds to add.      |
+| `millisecond` | `Numeric` | Number of milliseconds to add. |
+
+<Callout type="success" title="Important">
+All properties are optional, but at least **one** must be provided. Values accept both `number` and numeric `string` types (`Numeric`). Pass negative values to subtract units.
+</Callout>
+
+#### Return Value
+
+- `Date` — A new `Date` instance with the specified units added.
+
+#### Throws
+
+- **`TypeError`** — If the `Date` instance is invalid (results in `NaN` timestamp) or if any provided unit key or value is invalid.
+
+#### Examples
+
+```ts pg tab="Basic Usage"
+import "chronos-date/global";
+
+const date = new Date("2026-06-15T01:39:59.288Z");
+const nextDay = date.add({ day: 1, hour: "7" });
+
+console.log({
+  original: date.toISOString(),   // "2026-06-15T01:39:59.288Z"
+  nextDay: nextDay.toISOString(), // "2026-06-16T08:39:59.288Z"
+});
+```
+
+```ts pg tab="Multiple Units"
+import "chronos-date/global";
+
+const date = new Date("2026-01-01T00:00:00.000Z");
+const updated = date.add({
+  year: 1,
+  month: 2,
+  day: 15,
+  hour: 6,
+});
+
+console.log(updated.toISOString()); // "2027-03-16T06:00:00.000Z"
+```
+
+```ts pg tab="Subtract (Negative Values)"
+import "chronos-date/global";
+
+const date = new Date("2026-06-15T12:00:00.000Z");
+const earlier = date.add({ day: -5, hour: -3 });
+
+console.log(earlier.toISOString()); // "2026-06-10T09:00:00.000Z"
+```
+
+#### Behavior
+
+- **Immutable** — Always returns a new `Date` object and never mutates the original `Date` instance.
+- Accepts numeric strings (e.g., `'7'`) in addition to numbers for unit values.
+- Supports negative values for subtraction (e.g., `{ day: -1 }` subtracts one day).
+
+---
+
+## format(format?, useUTC?)
+
+Formats the `Date` instance into a string using [formatting tokens](/docs/chronos/format#format-tokens).
+
+Powered by [`formatDate`](/docs/utils/format-date).
+
+#### Signature
+
+```ts
+interface Date {
+  format(format?: SafeFormat, useUTC?: boolean): string;
+}
+```
+
+#### Parameters
+
+| Name     | Type         | Default                       | Description                                          |
+| -------- | ------------ | ----------------------------- | ---------------------------------------------------- |
+| `format` | `SafeFormat` | `'dd, mmm DD, YYYY HH:mm:ss'` | Format string using date/time tokens.                |
+| `useUTC` | `boolean`    | `false`                       | Whether to format in UTC time instead of local time. |
+
+#### Return Value
+
+- `string` — The formatted date/time string.
+
+#### Examples
+
+```ts pg tab="Default & Custom Formats"
+import "chronos-date/global";
+
+const date = new Date("2025-01-15T14:30:00");
+
+console.log({
+  default: date.format(), // e.g., "Wed, Jan 15, 2025 14:30:00"
+  isoLike: date.format("YYYY-MM-DD HH:mm:ss"), // "2025-01-15 14:30:00"
+  readable: date.format("mmmm D, YYYY [at] h:mm A"), // "January 15, 2025 at 2:30 PM"
+});
+```
+
+```ts pg tab="UTC Formatting"
+import "chronos-date/global";
+
+const date = new Date("2025-01-15T14:30:00.000Z");
+
+console.log({
+  utc: date.format("YYYY-MM-DD HH:mm:ss ZZ", true), // "2025-01-15 14:30:00 Z"
+});
+```
+
+```ts pg tab="Ordinal & Escaped Text"
+import "chronos-date/global";
+
+const date = new Date("2025-01-01");
+
+console.log(date.format("[Today is the] Do [of] mmmm, YYYY"));
+// "Today is the 1st of January, 2025"
+```
+
+#### Behavior
+
+- Defaults to `'dd, mmm DD, YYYY HH:mm:ss'` (e.g., `'Sun, Apr 06, 2025 16:11:55'`) when `format` is omitted.
+- Uses local time by default; pass `true` as the second argument (`useUTC`) to format in UTC.
+- Supports literal text wrapped in square brackets (e.g., `[at]`, `[Today is]`).
+- See [Format Tokens](/docs/chronos/format#format-tokens) for the full list of supported tokens.
+
+---
+
+## Related
+
+<Cards>
+  <Card title="addDate Utility" href="/docs/utils/add-date" />
+  <Card title="formatDate Utility" href="/docs/utils/format-date" />
+  <Card title="Format Tokens" href="/docs/chronos/format#format-tokens" />
+</Cards>

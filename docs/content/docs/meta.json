@@ -10,6 +10,7 @@
 		"plugins",
 		"utils",
 		"guards",
+		"global",
 		"---Recent Changes---",
 		"changelog"
 	]
