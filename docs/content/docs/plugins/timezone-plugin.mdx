@@ -94,6 +94,7 @@ All these methods are provided by `timeZonePlugin`. You must register it using `
 | Method                                          | Description                                                      | Returns   |
 | ----------------------------------------------- | ---------------------------------------------------------------- | --------- |
 | [`timeZone`](#timezone)                         | Creates a new instance of `Chronos` for the specified time zone. | `Chronos` |
+| [`withZone`](#withzone)                         | Creates a new instance for the specified time and time zone.     | `Chronos` |
 | [`getTimeZoneName`](#gettimezonename)           | Returns the current time zone name as a full descriptive string. | `string`  |
 | [`getTimeZoneNameShort`](#gettimezonenameshort) | Returns the current time zone abbreviation.                      | `string`  |
 
@@ -111,7 +112,7 @@ Creates a new instance of `Chronos` for the specified time zone identifier, abbr
 timeZone(tzId: TimeZoneIdentifier): Chronos;
 timeZone(zone: TimeZone): Chronos;
 timeZone(utc: UTCOffset): Chronos;
-timeZone(utc: TimeZoneIdentifier | TimeZone | UTCOffset): Chronos;
+timeZone(tz: TimeZoneIdentifier | TimeZone | UTCOffset): Chronos;
 ```
 
 #### Parameters
@@ -155,7 +156,7 @@ new Chronos('2025-01-15').timeZone('UTC-05:30'); // 5 hours 30 minutes behind UT
 
 #### Example
 
-```ts
+```ts pg
 import { Chronos } from 'chronos-date';
 import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
 
@@ -170,6 +171,13 @@ const easternTime = new Chronos('2025-01-15').timeZone('EST');
 
 // Using UTC offset
 const customOffset = new Chronos('2025-01-15').timeZone('UTC+06:30');
+
+console.log({
+  dhakaTime: dhakaTime.toString(),
+  easternTime: easternTime.toString(),
+  customOffset: customOffset.toString(),
+});
+
 ```
 
 #### Remarks
@@ -180,6 +188,108 @@ const customOffset = new Chronos('2025-01-15').timeZone('UTC+06:30');
 - Invalid input automatically falls back to `UTC` timezone
 - Returns a new `Chronos` instance - the original instance remains unchanged
 
+---
+
+### withZone()
+
+Creates a new `Chronos` instance in the specified IANA timezone.
+
+- **Date-time string without offset or `Z`:** Interprets the wall-clock date and time directly in `tzId`.
+- **Date-time string with offset (`+-HH:mm`) or `Z`, or `Chronos` / `Date` / timestamp input:** Works like `timeZone()`, converting the moment to `tzId` while preserving the underlying UTC timestamp.
+
+#### Signatures
+
+```ts tab="Instance Method"
+withZone<Tz $TimeZoneIdentifier extends>(date: ChronosInput, tzId: Tz): Chronos<Tz>;
+```
+
+```ts tab="Static Method"
+function withZone<Tz $TimeZoneIdentifier extends>(date: ChronosInput, tzId: Tz): Chronos<Tz>;
+```
+
+#### Parameters
+
+- **`date`**: Input date and time. Accepts a `Chronos` instance, `Date`, epoch timestamp, or date string.
+- **`tzId`**: Target IANA timezone identifier (for example, `'America/New_York'` or `'Asia/Kolkata'`).
+
+#### Return Type
+
+**`Chronos<Tz>`** — A new `Chronos` instance represented in `tzId`.
+
+#### Overloads
+
+##### Static Usage
+
+Creates a timezone-aware instance directly from the `Chronos` class.
+
+```ts
+// No offset or Z: 12:00 is interpreted directly in Asia/Dhaka
+Chronos.withZone('2025-01-15T12:00:00', 'Asia/Dhaka');
+
+// With Z or offset: parsed as an instant and converted like timeZone()
+Chronos.withZone('2025-01-15T12:00:00Z', 'Asia/Dhaka');
+```
+
+##### Instance Usage
+
+Calls `withZone()` on an existing `Chronos` instance.
+
+```ts
+new Chronos().withZone('2025-01-15T12:00:00', 'Asia/Dhaka');
+
+const date = new Chronos('2025-01-15');
+date.withZone(date, 'America/Los_Angeles');
+```
+
+<Callout type="idea" title="Info">
+When calling the instance method, the method does nothing to the instant, its date-time has no relation to the original instance.
+</Callout>
+
+##### Chronos-Compatible Inputs
+
+Accepts all `ChronosInput` types:
+
+```ts
+Chronos.withZone(new Date('2025-01-15T12:00:00Z'), 'Asia/Dhaka');
+Chronos.withZone(1736935200000, 'Asia/Dhaka');
+Chronos.withZone('2025-01-15T12:00:00+02:00', 'Asia/Dhaka');
+Chronos.withZone('2025-01-15T12:00:00', 'Asia/Dhaka');
+Chronos.withZone(new Chronos('2025-01-15T12:00:00Z'), 'Asia/Dhaka');
+```
+
+#### Example
+
+```ts pg
+import { Chronos } from 'chronos-date';
+import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
+
+Chronos.use(timeZonePlugin);
+
+// Offset-less string: interpreted as 12:00 in Asia/Dhaka (06:00 UTC)
+const wallClockInDhaka = Chronos.withZone('2025-01-15T12:00:00', 'Asia/Dhaka');
+
+// Offset / Z string: treated as 12:00 UTC, then converted to New York (07:00 EST)
+const instantInNewYork = Chronos.withZone('2025-01-15T12:00:00Z', 'America/New_York');
+
+console.log(wallClockInDhaka.toString());
+console.log(instantInNewYork.toString());
+```
+
+#### Remarks
+
+- **Without offset or `Z`:** `withZone()` treats the string's wall-clock time as already in `tzId`, changing the resulting UTC instant accordingly.
+- **With offset (`+-HH:mm`) or `Z`:** `withZone()` behaves like `timeZone()`, preserving the underlying instant and representing it in `tzId`.
+- **Non-string inputs (`Date`, timestamp, `Chronos`):** Behave like `timeZone()`, converting the existing instant to `tzId` while preserving the UTC timestamp.
+- **`timeZone()` vs. `withZone()`:** `timeZone()` adjusts timezone representation while preserving local/native wall-clock time; `withZone()` only anchors wall-clock time to `tzId` when no offset or `Z` is present in a string input, and otherwise converts like `timeZone()`.
+
+### timeZone() vs. withZone()
+
+| Input Type                                                         | `timeZone()`                                                                 | `withZone()`                                                                      |
+| :----------------------------------------------------------------- | :--------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
+| **Offset-less string** (`'2025-01-15T12:00:00'`)                   | Adjusts timezone while keeping local/native wall-clock time intact           | Interprets wall-clock time directly in `tzId`                                     |
+| **String with offset or `Z`** (`'2025-01-15T12:00:00Z'`, `+06:00`) | Converts instant to `tzId` while keeping local/native wall-clock time intact | Behaves like `timeZone()`: converts instant to `tzId` and preserves UTC timestamp |
+| **Non-string input** (`Chronos`, `Date`, timestamp)                | Adjusts timezone while keeping local/native wall-clock time intact           | Behaves like `timeZone()`: converts instant to `tzId` and preserves UTC timestamp |
+| **Instance call** (`instance.withZone(...)`)                       | Operates on the instance's timezone context                                  | Does not mutate or derive from the calling instance's date-time                   |
 ---
 
 ### getTimeZoneName()

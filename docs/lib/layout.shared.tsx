@@ -15,7 +15,7 @@ export function baseOptions(): BaseLayoutProps {
 			title: (
 				<div className="flex items-center gap-2">
 					<Image
-						className="w-9 aspect-5/4"
+						className="w-10"
 						src={appLogo}
 						alt={appName}
 						quality={100}
