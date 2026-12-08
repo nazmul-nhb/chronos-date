@@ -89,6 +89,7 @@ Designed to go beyond the native `Date` object, it empowers you to manipulate, f
 - **Plugin System:** Extend core capabilities seamlessly using `Chronos.use(plugin)`. Over a dozen official plugins exist for advanced operations like business hours, seasons, zodiacs, relative times, and more.
 - **Time Zone Support:** Advanced formatting and tracking of UTC offsets and Native time zone properties.
 - **Date Utilities:** Extra utilities, type guards, types and constants for light weight date operations without the need of core class.
+- **Global Methods** — Inject select methods into the global `Date` prototype for convenient usage with native `Date` objects.
 - **TypeScript IntelliSense:** Built with first-class TypeScript types and TSDoc documentation for better IDE support and autocompletion.
 - **Cross-environment compatibility:** Works anywhere JS runs (Node.js, Browser, Deno, Bun).
 
