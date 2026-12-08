@@ -218,7 +218,12 @@
 		},
 		{
 			"includes": ["**/*/plugins/*.ts"],
-			"linter": { "rules": { "complexity": { "useArrowFunction": "off" } } }
+			"linter": {
+				"rules": {
+					"style": { "noNamespace": "off" },
+					"complexity": { "useArrowFunction": "off" }
+				}
+			}
 		}
 	],
 	"assist": {

@@ -1,9 +1,10 @@
 import { INTERNALS } from 'src/constants/basic';
 import { NATIVE_TZ_IDS, TIME_ZONE_LABELS, TIME_ZONES } from 'src/constants/timezone';
-import { isValidUTCOffset } from 'src/guards';
+import { isDateString, isValidUTCOffset } from 'src/guards';
 import type {
 	$TimeZoneIdentifier,
 	$TZLabelKey,
+	ChronosInput,
 	ChronosPlugin,
 	ChronosTimeZone,
 	TimeZone,
@@ -12,15 +13,36 @@ import type {
 	TimeZoneName,
 	UTCOffset,
 } from 'src/types';
-import { _gmtToUtcOffset, _resolveNativeTzName } from 'src/utils/helpers';
+import { _getTimeZoneDetails } from 'src/utils/helpers';
 import { extractMinutesFromUTC } from 'src/utils/misc';
-import type { Any, Maybe } from 'toolbox-x/types';
+import type { Maybe } from 'toolbox-x/types';
 import type { LooseLiteral } from 'toolbox-x/types/utils';
 
 /** Record of time zone name and abbreviation */
 type $TZNameAbbr = { tzAbbr: TimeZone; tzName: TimeZoneName };
 
 declare module 'chronos-date' {
+	namespace Chronos {
+		/**
+		 * @static Creates a new `Chronos` instance in the specified timezone.
+		 *
+		 * @param date - The input date to convert to the specified timezone. Can be a `Chronos`, `Date`, timestamp, or date string.
+		 * @param tzId - The target timezone identifier (e.g., `'America/New_York'`, `'Asia/Kolkata'`).
+		 * @returns A new `Chronos` instance representing the same moment in time, but in the specified timezone.
+		 *
+		 * @remarks
+		 * - This method does not change the underlying UTC timestamp; it only adjusts the representation to the specified timezone.
+		 * - If the input date is already in the target timezone, it will return a new instance with the same timestamp and timezone information.
+		 * - If the date is not in the local timezone, it will convert the date to the target timezone while preserving the same UTC timestamp.
+		 * - This method is different from {@link https://chronos-date.vercel.app/docs/plugins/timezone-plugin#timezone timeZone} method, which converts a `Chronos` instance to a different timezone while preserving the same local time.
+		 * - For more, consider using the {@link https://chronos-date.vercel.app/docs/plugins/timezone-plugin timeZonePlugin}.
+		 */
+		function withZone<Tz extends $TimeZoneIdentifier>(
+			date: ChronosInput,
+			tzId: Tz
+		): Chronos<Tz>;
+	}
+
 	interface Chronos {
 		/**
 		 * @instance Creates a new instance of `Chronos` for the specified time zone identifier.
@@ -105,12 +127,28 @@ declare module 'chronos-date' {
 		 * @returns Time zone name in full descriptive string or UTC offset if it is not a valid time zone.
 		 */
 		getTimeZoneNameAbbr(utc?: UTCOffset): LooseLiteral<TimeZone | UTCOffset>;
+
+		/**
+		 * @instance Creates a new `Chronos` instance in the specified timezone.
+		 *
+		 * @param date - The input date to convert to the specified timezone. Can be a `Chronos`, `Date`, timestamp, or date string.
+		 * @param tzId - The target timezone identifier (e.g., `'America/New_York'`, `'Asia/Kolkata'`).
+		 * @returns A new `Chronos` instance representing the same moment in time, but in the specified timezone.
+		 *
+		 * @remarks
+		 * - This method does not change the underlying UTC timestamp; it only adjusts the representation to the specified timezone.
+		 * - If the input date is already in the target timezone, it will return a new instance with the same timestamp and timezone information.
+		 * - If the date is not in the local timezone, it will convert the date to the target timezone while preserving the same UTC timestamp.
+		 * - This method is different from {@link https://chronos-date.vercel.app/docs/plugins/timezone-plugin#timezone timeZone} method, which converts a `Chronos` instance to a different timezone while preserving the same local time.
+		 * - For more, consider using the {@link https://chronos-date.vercel.app/docs/plugins/timezone-plugin timeZonePlugin}.
+		 */
+		withZone<Tz extends $TimeZoneIdentifier>(date: ChronosInput, tzId: Tz): Chronos<Tz>;
 	}
 }
 
 /** * Plugin to inject `timeZone` related methods */
 export const timeZonePlugin: ChronosPlugin = ($Chronos) => {
-	const { internalDate: $Date, withOrigin, offset } = $Chronos[INTERNALS];
+	const { internalDate: $Date, withOrigin, offset, cast } = $Chronos[INTERNALS];
 
 	/** Check if a time zone factor represents GMT */
 	const _isGMT = (factor: LooseLiteral<UTCOffset>) => {
@@ -134,40 +172,6 @@ export const timeZonePlugin: ChronosPlugin = ($Chronos) => {
 		}
 
 		return undefined;
-	};
-
-	type $TzDetails = {
-		tzId: $TimeZoneIdentifier;
-		tzName: Maybe<LooseLiteral<TimeZoneName>>;
-		offset: Maybe<UTCOffset>;
-	};
-
-	/**
-	 * * Retrieves comprehensive time zone details using the {@link Intl.supportedValuesOf} API.
-	 * @param tzId Time zone identifier. Defaults to the system timezone.
-	 * @param date Date for which to resolve the information.
-	 * @returns Object containing time zone identifier, name, and offset.
-	 */
-	const _getTimeZoneDetails = (tzId: $TimeZoneIdentifier, date?: Date) => {
-		const TZ_NAME_TYPES = ['long', 'longOffset'] as const;
-
-		const obj = { tzId } as $TzDetails;
-
-		for (const type of TZ_NAME_TYPES) {
-			const key = type === 'long' ? 'tzName' : 'offset';
-
-			try {
-				const partValue = _resolveNativeTzName(tzId, type, date);
-
-				const value = type === 'longOffset' ? _gmtToUtcOffset(partValue) : partValue;
-
-				obj[key] = value as Any;
-			} catch {
-				obj[key] = undefined;
-			}
-		}
-
-		return obj;
 	};
 
 	/** Cache to store time zone id (from {@link Intl.supportedValuesOf}) against UTC offset  */
@@ -322,4 +326,22 @@ export const timeZonePlugin: ChronosPlugin = ($Chronos) => {
 	$Chronos.prototype.getTimeZoneNameAbbr = function (utc) {
 		return this.getTimeZoneNameShort(utc);
 	};
+
+	$Chronos.prototype.withZone = function (date, tzId) {
+		const casted = cast(date);
+
+		let target = $Chronos.isValidChronos(date) ? date.timeZone(tzId) : casted;
+
+		const { offset, tzName } = _getTimeZoneDetails(tzId, $Date(casted));
+
+		const matchedOffset = isDateString(date) ? date.match(/(Z|[+-]\d{2}:\d{2})?$/) : null;
+
+		if (matchedOffset?.[0]) {
+			target = casted.timeZone(tzId);
+		}
+
+		return withOrigin(target, 'withZone', offset, tzName, tzId, tzId);
+	};
+
+	$Chronos.withZone = $Chronos.prototype.withZone;
 };

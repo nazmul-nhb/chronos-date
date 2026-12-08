@@ -17,13 +17,15 @@ import type {
 	ChronosProperties,
 	DateArgs,
 	FormatToken,
+	TimeZoneName,
 	TimeZoneNameNative,
 	UTCOffset,
 } from 'src/types';
 import { getOrdinal } from 'toolbox-x';
 import { isNonEmptyString, isObjectWithKeys, isString, isValidArray } from 'toolbox-x/guards';
-import type { Maybe } from 'toolbox-x/types';
+import type { Any, Maybe } from 'toolbox-x/types';
 import type { Enumerate, NumberRange } from 'toolbox-x/types/number';
+import type { LooseLiteral } from 'toolbox-x/types/utils';
 
 /** Core formatting logic shared by `formatDate` and `Chronos`, `BanglaCalendar` classes */
 export function _formatDateCore(format: string, dateComponents: Record<string, string>) {
@@ -124,6 +126,12 @@ type $ResolvedTzName<T extends $TzNameType> = Maybe<
 	T extends 'long' ? TimeZoneNameNative : T extends 'longOffset' ? $GMTOffset : string
 >;
 
+type $TzDetails = {
+	tzId: $TimeZoneIdentifier;
+	tzName: Maybe<LooseLiteral<TimeZoneName>>;
+	offset: Maybe<UTCOffset>;
+};
+
 /** Resolve `timeZoneName` value from `Intl.DateTimeFormat` */
 export function _resolveNativeTzName<T extends $TzNameType>(tzId: $TzId, type: T, date?: Date) {
 	try {
@@ -141,6 +149,34 @@ export function _resolveNativeTzName<T extends $TzNameType>(tzId: $TzId, type: T
 /** Convert `GMT±HH:mm` string to `UTC±HH:mm` format*/
 export function _gmtToUtcOffset(gmt: Maybe<string>) {
 	return gmt === 'GMT' ? 'UTC+00:00' : (gmt?.replace(/^GMT/, 'UTC') as Maybe<UTCOffset>);
+}
+
+/**
+ * * Retrieves comprehensive time zone details using the {@link Intl.supportedValuesOf} API.
+ * @param tzId Time zone identifier. Defaults to the system timezone.
+ * @param date Date for which to resolve the information.
+ * @returns Object containing time zone identifier, name, and offset.
+ */
+export function _getTimeZoneDetails(tzId: $TimeZoneIdentifier, date?: Date) {
+	const TZ_NAME_TYPES = ['long', 'longOffset'] as const;
+
+	const obj = { tzId } as $TzDetails;
+
+	for (const type of TZ_NAME_TYPES) {
+		const key = type === 'long' ? 'tzName' : 'offset';
+
+		try {
+			const partValue = _resolveNativeTzName(tzId, type, date);
+
+			const value = type === 'longOffset' ? _gmtToUtcOffset(partValue) : partValue;
+
+			obj[key] = value as Any;
+		} catch {
+			obj[key] = undefined;
+		}
+	}
+
+	return obj;
 }
 
 /** Get Bangla season name by month index (`0-11`) */

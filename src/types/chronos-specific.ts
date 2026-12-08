@@ -122,7 +122,8 @@ export type $StaticMethods = {
 /** * Plugin methods that return `Chronos` instance */
 export type $PluginMethods =
 	| 'round'
-	| `timeZone`
+	| 'timeZone'
+	| 'withZone'
 	| 'nextWorkday'
 	| 'nextWeekend'
 	| 'previousWorkday'
