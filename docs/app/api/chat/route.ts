@@ -1,7 +1,16 @@
 import { createOpenRouter } from '@openrouter/ai-sdk-provider';
-import { convertToModelMessages, stepCountIs, streamText, tool, type UIMessage } from 'ai';
+import {
+	convertToModelMessages,
+	createUIMessageStreamResponse,
+	type InferToolOutput,
+	stepCountIs,
+	streamText,
+	tool,
+	toUIMessageStream,
+} from 'ai';
 import { Document, type DocumentData } from 'flexsearch';
 import { z } from 'zod';
+import type { ChatUIMessage, SearchTool } from '@/components/ai/search';
 import { source } from '@/lib/source';
 
 interface CustomDocument extends DocumentData {
@@ -10,16 +19,6 @@ interface CustomDocument extends DocumentData {
 	description: string;
 	content: string;
 }
-
-export type ChatUIMessage = UIMessage<
-	never,
-	{
-		client: {
-			location: string;
-		};
-	}
->;
-
 const searchServer = createSearchServer();
 
 async function createSearchServer() {
@@ -68,6 +67,7 @@ const openrouter = createOpenRouter({
 const systemPrompt = [
 	'You are an AI assistant for a documentation site.',
 	'Use the `search` tool to retrieve relevant docs context before answering when needed.',
+	'A user message may begin with [Client Context], the page they are reading. For questions about "this page", search its title.',
 	'The `search` tool returns raw JSON results from documentation. Use those results to ground your answer and cite sources as markdown links using the document `url` field when available.',
 	'If you cannot find the answer in search results, say you do not know and suggest a better search query.',
 ].join('\n');
@@ -76,30 +76,28 @@ export async function POST(req: Request, _ctx: RouteContext<'/api/chat'>) {
 	const reqJson = await req.json();
 
 	const result = streamText({
-		model: openrouter.chat(process.env.OPENROUTER_MODEL || 'openai/gpt-4o-mini'),
+		model: openrouter.chat(process.env.OPENROUTER_MODEL ?? 'anthropic/claude-sonnet-5.5'),
 		stopWhen: stepCountIs(5),
 		tools: {
 			search: searchTool,
 		},
-		messages: [
-			{ role: 'system', content: systemPrompt },
-			...(await convertToModelMessages<ChatUIMessage>(reqJson.messages ?? [], {
-				convertDataPart(part) {
-					if (part.type === 'data-client')
-						return {
-							type: 'text',
-							text: `[Client Context: ${JSON.stringify(part.data)}]`,
-						};
-				},
-			})),
-		],
+		instructions: systemPrompt,
+		messages: await convertToModelMessages<ChatUIMessage>(reqJson.messages ?? [], {
+			convertDataPart(part) {
+				if (part.type === 'data-client')
+					return {
+						type: 'text',
+						text: `[Client Context: ${JSON.stringify(part.data)}]`,
+					};
+			},
+		}),
 		toolChoice: 'auto',
 	});
 
-	return result.toUIMessageStreamResponse();
+	return createUIMessageStreamResponse({
+		stream: toUIMessageStream({ stream: result.stream }),
+	});
 }
-
-export type SearchTool = typeof searchTool;
 
 const searchTool = tool({
 	description: 'Search the docs content and return raw JSON results.',
@@ -107,12 +105,8 @@ const searchTool = tool({
 		query: z.string(),
 		limit: z.number().int().min(1).max(100).default(10),
 	}),
-	async execute({ query, limit }) {
+	async execute({ query, limit }): Promise<InferToolOutput<SearchTool>> {
 		const search = await searchServer;
-		return await search.searchAsync(query, {
-			limit,
-			merge: true,
-			enrich: true,
-		});
+		return await search.searchAsync(query, { limit, merge: true, enrich: true });
 	},
-});
+}) satisfies SearchTool;
