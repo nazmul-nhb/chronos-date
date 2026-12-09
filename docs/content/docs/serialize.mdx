@@ -1,0 +1,130 @@
+---
+title: Serialize
+description: Serialize and Deserialize Chronos instances.
+icon: FileBracesCorner
+---
+
+## Serialize
+
+A `Chronos` instance can be serialized to a JSON string in two ways:
+
+1. Calling [`toJSON()`](/docs/chronos/protocol/to-json) directly or passing the instance to `JSON.stringify()`.
+2. Spreading the instance into a plain object (`{ ...date }`) before passing it to `JSON.stringify()` to preserve metadata.
+
+### `toJSON()`
+
+The `toJSON()` method returns an ISO string representing the `Chronos` instance (equivalent to [`toLocalISOString()`](/docs/chronos/format/to-local-iso-string)). When an instance is passed to `JSON.stringify()`, JavaScript automatically calls `toJSON()`.
+
+```ts pg
+import { Chronos } from 'chronos-date';
+
+const date = new Chronos();
+const jsonString = JSON.stringify(date);
+
+console.log(jsonString);
+// '"2025-01-15T06:00:00.000+06:00"'
+
+// Equivalent to calling toLocalISOString() / toJSON():
+console.log(date.toLocalISOString());
+
+console.log(date.toJSON() === date.toLocalISOString());
+// true
+```
+
+<Callout type="warn" title="Warning">
+`toJSON()` only serializes the timestamp string. It does not preserve metadata such as `timeZoneId`, `timeZoneName`, `utcOffset`, or `origin`.
+</Callout>
+
+### Spreading
+
+To preserve and serialize all enumerable properties (`origin`, `native`, `utcOffset`, `timeZoneName`, `timeZoneId`, and `$tzTracker`) needed to recreate the exact `Chronos` instance later, spread the instance into an object before passing it to `JSON.stringify()`:
+
+```ts pg
+import { Chronos } from 'chronos-date';
+import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
+
+Chronos.use(timeZonePlugin);
+
+const date = new Chronos().timeZone('Asia/Kathmandu');
+const jsonString = JSON.stringify({ ...date }, null, 2);
+
+console.log(jsonString);
+```
+
+<Callout type="idea" title="Tip">
+Spreading into an object ensures that all metadata required by `Chronos.reconstruct()` is included in the serialized JSON payload.
+</Callout>
+
+---
+
+## Deserialize
+
+A serialized `Chronos` value can be deserialized (restored) in two ways depending on how it was serialized:
+
+### Using `Chronos` Constructor
+
+When an instance was serialized with `JSON.stringify(instance)` (via `toJSON()`), optionally parse the JSON string first with `JSON.parse()` and pass the resulting ISO string to `new Chronos()`:
+
+```ts pg
+import { Chronos } from 'chronos-date';
+import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
+
+Chronos.use(timeZonePlugin);
+
+const original = new Chronos();
+
+const serialized = JSON.stringify(original);
+const deserialized = new Chronos(serialized);
+
+// Can also be parsed before passing to the constructor
+// const deserialized = new Chronos(JSON.parse(serialized));
+
+console.log({ original, deserialized });
+
+const dateWithTz = new Chronos().timeZone('Asia/Kathmandu');
+
+const serializedTz = JSON.stringify(dateWithTz);
+const deserializedTz = new Chronos(serializedTz);
+
+console.log({ dateWithTz, deserializedTz }); // Does not restore timezone metadata
+```
+
+<Callout type="warn" title="Warning">
+Passing the raw `JSON.stringify(instance)` output directly to `new Chronos(serialized)` cannot restore timezone metadata (`timeZoneId`, `timeZoneName`, `utcOffset`, `origin` etc.).
+</Callout>
+
+### Using `reconstruct()` Method
+
+When an instance was serialized by spreading (`{ ...original }`), parse the JSON and use [`Chronos.reconstruct()`](/docs/chronos/static/reconstruct) to restore both the timestamp and all timezone/origin metadata. You can guard unknown payloads with [`Chronos.isReconstructable()`](/docs/chronos/static/is-reconstructable):
+
+```ts pg
+import { Chronos } from 'chronos-date';
+import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
+
+Chronos.use(timeZonePlugin);
+
+const original = new Chronos().timeZone('Asia/Kathmandu');
+
+const serialized = JSON.stringify({ ...original }, null, 2);
+const parsed = JSON.parse(serialized);
+
+console.log(serialized);
+
+if (Chronos.isReconstructable(parsed)) {
+  const deserialized = Chronos.reconstruct(parsed);
+
+  console.log({ original, deserialized });
+  console.log({ ...deserialized });
+}
+```
+
+## Related
+
+<Cards>
+  <Card title="toJSON Method" href="/docs/chronos/protocol/to-json" />
+  <Card title="toLocalISOString Method" href="/docs/chronos/format/to-local-iso-string" />
+  <Card title="reconstruct Method" href="/docs/chronos/static/reconstruct" />
+  <Card title="isReconstructable Method" href="/docs/chronos/static/is-reconstructable" />
+  <Card title="Serialization" href="https://developer.mozilla.org/en-US/docs/Glossary/Serialization" />
+  <Card title="Deserialization" href="https://developer.mozilla.org/en-US/docs/Glossary/Deserialization" />
+</Cards>

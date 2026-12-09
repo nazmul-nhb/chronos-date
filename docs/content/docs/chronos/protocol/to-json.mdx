@@ -17,10 +17,10 @@ toJSON(): string
 
 `string` - ISO string
 
-### Notes
-
+<Callout type="idea" title="Notes">
 - Used by `JSON.stringify()`
 - Same as `toLocalISOString()`
+</Callout>
 
 ### Example
 
@@ -28,12 +28,14 @@ toJSON(): string
 import { Chronos } from 'chronos-date';
 
 const date = new Chronos('2025-01-15');
-const jsonString = JSON.stringify({ date });
+const jsonString = JSON.stringify(date);
 
 console.log(jsonString);
 // '{"date":"2025-01-15T06:00:00.000+06:00"}'
 
-// Equivalent to calling toLocalISOString():
-console.log(jsonString === date.toLocalISOString());
+// Equivalent to calling toLocalISOString()/toJSON():
+console.log(date.toJSON(), date.toLocalISOString());
+
+console.log(date.toJSON() === date.toLocalISOString());
 // true
 ``` 

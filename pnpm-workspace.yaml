@@ -1,27 +1,27 @@
 packages:
-  - "docs"
+    - "docs"
 
 allowBuilds:
-  bun: true
-  es5-ext: true
-  esbuild: true
-  sharp: true
+    bun: true
+    es5-ext: true
+    esbuild: true
+    sharp: true
 
 minimumReleaseAgeExclude:
-  - toolbox-x
+    - toolbox-x
 
 minimumReleaseAge: 120
 
 peerDependencyRules:
-  allowedVersions:
-    typescript: "7"
+    allowedVersions:
+        typescript: "7"
 
 permissions:
-  ai:
-    skills: true
-  tsdown:
-    skills: true
+    ai:
+        skills: true
+    tsdown:
+        skills: true
 
 skills:
-  dirs:
-    - .agents/skills
+    dirs:
+        - .agents/skills

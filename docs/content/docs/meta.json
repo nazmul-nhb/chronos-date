@@ -10,6 +10,8 @@
 		"plugins",
 		"utils",
 		"guards",
+		"---Advanced Usage---",
+		"serialize",
 		"global",
 		"---Recent Changes---",
 		"changelog"

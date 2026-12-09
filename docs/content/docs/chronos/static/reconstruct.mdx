@@ -93,4 +93,4 @@ if (Chronos.isReconstructable(snapshot)) {
 
 - `reconstruct` is intended for trusted serialized payloads with full `Chronos` metadata.
 - Internally, a new `Chronos(native)` is created and then metadata (`origin`, timezone details, tracker) is restored.
-- Prefer `isReconstructable()` before reconstructing unknown input.
+- Prefer [`isReconstructable()`](./is-reconstructable) before reconstructing unknown input.
