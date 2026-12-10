@@ -159,6 +159,12 @@ export interface ChronosProperties {
 	$tzTracker?: $TimeZoneIdentifier | TimeZone | UTCOffset;
 }
 
+/** Accepted Chronos values for JSON serialization method */
+export type SerializableChronos = Chronos | ChronosProperties;
+
+/** Accepted space characters by JSON serialization method */
+export type Space = LooseLiteral<'\r' | '\t' | '\n' | '\u0020' | NumberRange<1, 10>>;
+
 /** Iterable `Chronos` object properties */
 export interface ChronosObject {
 	/** Full year (e.g., 2025). */

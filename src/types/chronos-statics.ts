@@ -8,6 +8,8 @@ import type {
 	DateRangeOptions,
 	DateRangeResult,
 	RelativeRangeOptions,
+	SerializableChronos,
+	Space,
 } from 'src/types/chronos-specific';
 import type { FormatOptions, ISODateFormat, Milliseconds, WeekDay } from 'src/types/date-time';
 import type { TimeOnlyFormat } from 'src/types/format-tokens';
@@ -433,12 +435,32 @@ export interface ChronosStatics {
 	reconstruct(value: ChronosProperties): Chronos<ChronosTimeZone>;
 
 	/**
+	 * @static Serializes a `Chronos` instance or its properties into a JSON string.
+	 * @param chronos The `Chronos` instance or its  {@link ChronosProperties properties} to serialize.
+	 * @param space Adds indentation, white space, and line break characters to the return-value JSON text to make it easier to read.
+	 * @returns A JSON string representing the serialized data.
+	 */
+	serialize(chronos: SerializableChronos, space?: Space): string;
+
+	/**
+	 * @static Deserializes a JSON string into a `Chronos` instance.
+	 *
+	 * @remarks
+	 * - The input string must be a valid JSON representation of {@link ChronosProperties}, usually produced by {@link serialize()}.
+	 * - If the input string is not valid JSON or does not contain the necessary properties, a {@link TypeError} is thrown.
+	 *
+	 * @param serialized A JSON string representing a serialized `Chronos` instance or its properties.
+	 * @returns A new `Chronos` instance created from the parsed data.
+	 */
+	deserialize<Tz extends ChronosTimeZone = 'System'>(serialized: string): Chronos<Tz>;
+
+	/**
 	 * @static Injects a plugin into the `Chronos` system.
 	 * @param plugin The plugin to inject.
 	 *
 	 * @remarks
 	 * - Using this (`use`) method in `React` projects may trigger *linter error* like `"React Hooks must be called in a React function component or a custom React Hook function."`
-	 * 	- To prevent this incorrect *linter error* in `React` projects, prefer using {@link register} method (alias `use` method).
+	 * - To prevent this incorrect *linter error* in `React` projects, prefer using {@link register} method (alias `use` method).
 	 *
 	 * - **NOTE:** *Once a plugin is injected, all the registered methods for that plugin will be available for the whole project.*
 	 * - See {@link https://chronos-date.vercel.app/docs/plugins#-official-plugins full list of plugins and the methods they register}.
@@ -452,7 +474,7 @@ export interface ChronosStatics {
 	 * @remarks
 	 * - This is just an alias for {@link use} method.
 	 * - Using {@link use} method in `React` projects may trigger *linter error* like `"React Hooks must be called in a React function component or a custom React Hook function."`
-	 * 	- To prevent this incorrect *linter error* in `React` projects, prefer using this (`register`) method over {@link use} method.
+	 * - To prevent this incorrect *linter error* in `React` projects, prefer using this (`register`) method over {@link use} method.
 	 *
 	 * - **NOTE:** *Once a plugin is injected, all the registered methods for that plugin will be available for the whole project.*
 	 * - See {@link https://chronos-date.vercel.app/docs/plugins#-official-plugins full list of plugins and the methods they register}.

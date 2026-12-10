@@ -139,6 +139,8 @@ function _isChronosStaticKey(prop: PropertyKey): prop is ChronosStaticKey {
  * chronos.isValidChronos(value: unknown): boolean;
  * chronos.isReconstructable(value: unknown): value is ChronosProperties;
  * chronos.reconstruct(value: ChronosProperties): Chronos;
+ * chronos.serialize(chronos: SerializableChronos, space?: Space): string;
+ * chronos.deserialize(serialized: string): Chronos;
  * chronos.formatTimePart(time: string, format?: TimeParts): string;
  * chronos.getDatesForDay(day: WeekDay, options?: WeekdayOptions): ISODateTimeString[];
  * chronos.use(plugin: ChronosPlugin): void;

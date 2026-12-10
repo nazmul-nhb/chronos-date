@@ -49,13 +49,7 @@
 	"publishConfig": {
 		"access": "public"
 	},
-	"files": [
-		"dist",
-		"LICENSE",
-		"README.md",
-		"CHANGELOG.md",
-		"package.json"
-	],
+	"files": ["dist", "LICENSE", "README.md", "CHANGELOG.md", "package.json"],
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/nazmul-nhb/chronos-date.git"
@@ -86,13 +80,13 @@
 	"packageManager": "pnpm@12.28.0",
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.7.0",
 		"nhb-scripts": "^1.9.2",
 		"toolbox-x": "2.7.0",
 		"ts-morph": "^28.0.0",
-		"tsdown": "^0.23.9",
+		"tsdown": "^0.23.10",
 		"typescript": "^7.0.2"
 	},
 	"lint-staged": {
