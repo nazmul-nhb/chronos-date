@@ -8,6 +8,7 @@ export interface ShikiProps {
 	runnable?: boolean;
 	'data-runnable'?: string;
 	'data-pg'?: string;
+	'data-code'?: string;
 	meta?: string;
 }
 
@@ -15,7 +16,11 @@ export interface ShikiProps {
 export type PreProps = HTMLAttributes<HTMLPreElement> & ShikiProps;
 
 /** Props that the inner `<code>` child element may carry. */
-export type CodeChildProps = ShikiProps & { children?: ReactNode; className?: string };
+export type CodeChildProps = ShikiProps & {
+	children?: ReactNode;
+	className?: string;
+	dangerouslySetInnerHTML?: { __html: string | TrustedHTML };
+};
 
 declare global {
 	type MDXProvidedComponents = ReturnType<typeof getMDXComponents>;

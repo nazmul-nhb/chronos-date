@@ -1,0 +1,59 @@
+---
+title: deserialize
+description: Deserializes a JSON string into a Chronos instance.
+---
+
+## `deserialize()`
+
+Deserializes a JSON string (typically produced by [`serialize()`](./serialize) or [`Chronos.serialize()`](/docs/chronos/static/serialize)) into a new `Chronos` instance with all timezone and origin metadata restored.
+
+### Signature
+
+```ts
+deserialize<Tz extends ChronosTimeZone = 'System'>(serialized: string): Chronos<Tz>
+```
+
+### Type Parameters
+
+- `Tz`: Optional timezone type parameter for the returned `Chronos<Tz>` instance (defaults to `'System'`)
+
+### Parameters
+
+- `serialized`: A JSON string representing a serialized `Chronos` instance or `ChronosProperties` object
+
+### Return Type
+
+`Chronos<Tz>` - A new `Chronos` instance created from the parsed data
+
+### Throws
+
+- `TypeError` if `serialized` is not valid JSON or does not contain the required `ChronosProperties`
+
+### Example
+
+```ts pg
+import { Chronos } from 'chronos-date';
+import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
+
+Chronos.use(timeZonePlugin);
+
+const original = new Chronos().timeZone('Asia/Kathmandu');
+const serialized = original.serialize(2);
+
+// Deserialize from an existing instance
+const helper = new Chronos();
+const restored = helper.deserialize<'Asia/Kathmandu'>(serialized);
+
+console.log(serialized);
+
+console.log({
+  original: original.toLocalISOString(),
+  restored: restored.toLocalISOString(),
+});
+```
+
+### Notes
+
+- Internally delegates to [`Chronos.deserialize()`](/docs/chronos/static/deserialize).
+- Does not mutate the instance on which `deserialize()` is called; it always returns a new `Chronos` instance.
+- Convenient when working with an existing `Chronos` instance in scope, while [`Chronos.deserialize()`](/docs/chronos/static/deserialize) is ideal when you don't have an instance handy.

@@ -13,6 +13,8 @@
 		"today",
 		"tomorrow",
 		"reconstruct",
+		"serialize",
+		"deserialize",
 		"is-reconstructable",
 		"..."
 	]

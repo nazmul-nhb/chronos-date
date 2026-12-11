@@ -1,0 +1,69 @@
+---
+title: deserialize
+description: Deserializes a JSON string into a Chronos instance with full metadata.
+---
+
+## `deserialize()`
+
+Deserializes a JSON string (typically produced by [`Chronos.serialize()`](./serialize) or [`instance.serialize()`](/docs/chronos/convert/serialize)) back into a `Chronos` instance, restoring its timestamp and timezone metadata.
+
+### Signature
+
+```ts
+static deserialize<Tz extends ChronosTimeZone = 'System'>(serialized: string): Chronos<Tz>
+```
+
+### Type Parameters
+
+- `Tz`: Optional timezone type parameter for the returned `Chronos<Tz>` instance (defaults to `'System'`)
+
+### Parameters
+
+- `serialized`: A JSON string representing a serialized `Chronos` instance or `ChronosProperties` object
+
+### Return Type
+
+`Chronos<Tz>` - A newly reconstructed `Chronos` instance with all metadata restored
+
+### Throws
+
+- `TypeError` if `serialized` is not valid JSON or does not contain the required `ChronosProperties`
+
+### Example
+
+```ts pg
+import { Chronos } from 'chronos-date';
+import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
+
+Chronos.use(timeZonePlugin);
+
+const original = new Chronos().timeZone('Asia/Kathmandu');
+const serialized = Chronos.serialize(original, 2);
+
+console.log(serialized);
+
+const restored = Chronos.deserialize<'Asia/Kathmandu'>(serialized);
+
+console.log({
+  original: original.toLocalISOString(),
+  restored: restored.toLocalISOString(),
+});
+```
+
+### Example (Invalid Input)
+
+```ts pg
+import { Chronos } from 'chronos-date';
+
+try {
+  Chronos.deserialize('{"invalid":true}');
+} catch (error) {
+  console.log(String(error)); // TypeError: Invalid input for deserialization!
+}
+```
+
+### Notes
+
+- Internally parses the JSON string with `JSON.parse()` and delegates to [`Chronos.reconstruct()`](./reconstruct).
+- Unlike passing a parsed ISO string to `new Chronos(...)`, `Chronos.deserialize()` restores `origin`, `utcOffset`, `timeZoneName`, `timeZoneId`, and `$tzTracker`.
+- An equivalent [instance `deserialize()` method](/docs/chronos/convert/deserialize) is also available on `Chronos` instances.

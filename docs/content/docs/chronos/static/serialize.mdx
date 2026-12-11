@@ -1,0 +1,53 @@
+---
+title: serialize
+description: Serializes a Chronos instance or its properties into a recoverable JSON string.
+---
+
+## `serialize()`
+
+Serializes a `Chronos` instance or a [`ChronosProperties`](./reconstruct#chronosproperties-type) object into a JSON string, preserving all timezone and origin metadata.
+
+### Signature
+
+```ts
+static serialize(chronos: SerializableChronos, space?: Space): string
+```
+
+### Parameters
+
+- `chronos`: A `Chronos` instance or a `ChronosProperties` object (`SerializableChronos`) to serialize
+- `space`: Optional indentation/whitespace (`number` from `1` to `10`, or string such as `'\t'`, `'  '`) passed to `JSON.stringify()` for pretty-printing
+
+### Return Type
+
+`string` - A JSON string containing the serialized `Chronos` properties
+
+### Throws
+
+- `TypeError` if `chronos` is neither a `Chronos` instance nor a valid `ChronosProperties` object, or if serialization fails
+
+### Example
+
+```ts pg
+import { Chronos } from 'chronos-date';
+import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
+
+Chronos.use(timeZonePlugin);
+
+const date = new Chronos().timeZone('Asia/Kathmandu');
+
+// Compact JSON
+const compact = Chronos.serialize(date);
+console.log(compact);
+
+// Pretty-printed JSON with 2-space indentation
+const formatted = Chronos.serialize(date, 2);
+console.log(formatted);
+```
+
+### Notes
+
+- Internally spreads `{ ...chronos }` and passes it to `JSON.stringify({ ...chronos }, null, space)`.
+- Unlike [`toJSON()`](/docs/chronos/protocol/to-json), `Chronos.serialize()` preserves `origin`, `native`, `utcOffset`, `timeZoneName`, `timeZoneId`, and `$tzTracker`.
+- The resulting JSON string can be restored using [`Chronos.deserialize()`](./deserialize).
+- An equivalent [instance `serialize()` method](/docs/chronos/convert/serialize) is also available directly on `Chronos` instances.

@@ -21,6 +21,7 @@ function transformerPlayground() {
 			const meta: string = this.options.meta?.__raw ?? '';
 			if (/\bpg\b/.test(meta)) {
 				node.properties['data-pg'] = 'true';
+				node.properties['data-code'] = this.source;
 			}
 		},
 	};

@@ -1,0 +1,68 @@
+---
+title: serialize
+description: Serializes a Chronos instance or its properties into a recoverable JSON string.
+---
+
+## `serialize()`
+
+Serializes the current `Chronos` instance (or another provided `Chronos` instance / `ChronosProperties` object) into a JSON string, preserving all timezone and origin metadata.
+
+### Signature
+
+```ts
+serialize(space?: Space): string;
+serialize(chronos: SerializableChronos, space?: Space): string;
+```
+
+### Parameters
+
+- `chronos`: Optional `Chronos` instance or `ChronosProperties` object (`SerializableChronos`) to serialize instead of current instance.
+- `space`: Optional indentation/whitespace (`number` from `1` to `10`, or string such as `'\t'`, `'  '`) passed to `JSON.stringify()` for pretty-printing
+
+### Return Type
+
+`string` - A JSON string containing the serialized `Chronos` properties
+
+### Throws
+
+- `TypeError` if the provided `chronos` value is not a valid `Chronos` instance or `ChronosProperties` object, or if serialization fails
+
+### Example
+
+```ts pg tab="Current Instance"
+import { Chronos } from 'chronos-date';
+import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
+
+Chronos.use(timeZonePlugin);
+
+const date = new Chronos().timeZone('Asia/Kathmandu');
+
+// Serialize the current instance directly
+const compact = date.serialize();
+const pretty = date.serialize(2);
+
+console.log(compact);
+console.log(pretty);
+```
+
+```ts pg tab="Another Instance"
+import { Chronos } from 'chronos-date';
+import { timeZonePlugin } from 'chronos-date/plugins/timeZonePlugin';
+
+Chronos.use(timeZonePlugin);
+
+const current = new Chronos();
+const other = new Chronos('2025-04-06T16:11:55Z').timeZone('America/New_York');
+
+// Serialize another Chronos instance or ChronosProperties object
+const serializedOther = current.serialize(other, 2);
+
+console.log(serializedOther);
+```
+
+### Notes
+
+- Internally delegates to [`Chronos.serialize()`](/docs/chronos/static/serialize).
+- Especially convenient because you can call `date.serialize()` directly on any `Chronos` instance without manually spreading `{ ...date }` into `JSON.stringify({ ...date })`.
+- Preserves `origin`, `native`, `utcOffset`, `timeZoneName`, `timeZoneId`, and `$tzTracker` (unlike [`toJSON()`](/docs/chronos/protocol/to-json), which only outputs an ISO string).
+- Restore the serialized string back into a `Chronos` instance with [`deserialize()`](./deserialize) or [`Chronos.deserialize()`](/docs/chronos/static/deserialize).

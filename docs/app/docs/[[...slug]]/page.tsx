@@ -49,10 +49,13 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 			</div>
 			<DocsBody>
 				<MDX
-					components={getMDXComponents({
-						// this allows you to link to other pages with relative file paths
-						a: createRelativeLink(source, page),
-					})}
+					components={getMDXComponents(
+						{
+							// this allows you to link to other pages with relative file paths
+							a: createRelativeLink(source, page),
+						},
+						source.getPages()
+					)}
 				/>
 			</DocsBody>
 			{lastModified && (
