@@ -4,6 +4,18 @@ All notable changes to **chronos-date** will be documented in this file.
 
 > Auto-generated from git history using [changelog-maker](https://github.com/nodejs/changelog-maker).
 
+## [v2.8.0](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.8.0) — 2026-12-11
+
+[Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.7.0...v2.8.0)
+
+* \[[`b2044945b4`](https://github.com/nazmul-nhb/chronos-date/commit/b2044945b4)] - 📚 docs(serialization): added docs about serialization and deserialization; updated configs and components (Nazmul Hassan)
+* \[[`ba973c6f97`](https://github.com/nazmul-nhb/chronos-date/commit/ba973c6f97)] - ✨ feat(chronos): added dedicated serialize and deserialize methods (Nazmul Hassan)
+* \[[`b20c22cfce`](https://github.com/nazmul-nhb/chronos-date/commit/b20c22cfce)] - 📚 docs(deps): updated dependencies (Nazmul Hassan)
+* \[[`8ff47d32b7`](https://github.com/nazmul-nhb/chronos-date/commit/8ff47d32b7)] - 🐛 fix(docs): updated a capitalization typo in the docs (Nazmul Hassan)
+* \[[`2f9248bb3d`](https://github.com/nazmul-nhb/chronos-date/commit/2f9248bb3d)] - 📚 docs(ai): updated ai chat ui and related configs (Nazmul Hassan)
+* \[[`bb366a6eab`](https://github.com/nazmul-nhb/chronos-date/commit/bb366a6eab)] - 📚 docs(serialize): added docs for serialization and deserialization (Nazmul Hassan)
+* \[[`64d10ae072`](https://github.com/nazmul-nhb/chronos-date/commit/64d10ae072)] - 📚 docs: updated CHANGELOG.md for v2.7.0 (github-actions\[bot])
+
 ## [v2.7.0](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.7.0) — 2026-12-09
 
 [Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.6.0...v2.7.0)
