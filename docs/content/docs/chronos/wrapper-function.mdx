@@ -83,10 +83,12 @@ All [`Chronos static methods`](/docs/chronos/static) are available directly on t
  | ------------------------------------------------ | ------------------------------------------------------------------ |
  | [now()](./static/now)                            | Returns the number of milliseconds since 1970-01-01 UTC.           |
  | [use()](./static/use)                            | Injects a plugin into the `Chronos` system.                        |
- | [register()](./static/register)                  | Alias for [`use()`](./static/use)                                  |
+ | [register()](./static/register)                  | Alias for [`use()`](./static/use) method.                          |
  | [utc()](./static/utc)                            | Creates a UTC-based `Chronos` instance.                            |
  | [with()](./static/with)                          | Creates a new instance with the provided time component(s).        |
  | [reconstruct](./static/reconstruct)              | Reconstructs a `Chronos` instance from a given value.              |
+ | [serialize()](./static/serialize)                | Serializes a `Chronos` instance into a recoverable JSON string.    |
+ | [deserialize()](./static/deserialize)            | Deserializes a JSON string into a `Chronos` instance.              |
  | [parse()](./static/parse)                        | Parses a date string with a given format (limited support only).   |
  | [min()](./static/min)                            | Returns earliest `Chronos`.                                        |
  | [max()](./static/max)                            | Returns latest `Chronos`.                                          |
