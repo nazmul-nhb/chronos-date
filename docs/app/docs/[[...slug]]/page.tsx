@@ -35,8 +35,8 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 		<DocsPage
 			toc={toc}
 			full={page.data.full}
-			tableOfContent={{ style: 'clerk' }}
-			tableOfContentPopover={{ style: 'clerk' }}
+			tableOfContent={{ style: 'normal' }}
+			tableOfContentPopover={{ style: 'normal' }}
 		>
 			<DocsTitle>{page.data.title}</DocsTitle>
 			<DocsDescription className="mb-0">{page.data.description}</DocsDescription>

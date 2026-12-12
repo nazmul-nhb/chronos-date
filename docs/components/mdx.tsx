@@ -1,3 +1,4 @@
+import type { LoaderConfig } from 'fumadocs-core/source';
 import * as Twoslash from 'fumadocs-twoslash/ui';
 import * as AccordionComponents from 'fumadocs-ui/components/accordion';
 import { Card as BaseCard, type CardProps } from 'fumadocs-ui/components/card';
@@ -12,10 +13,7 @@ import { Playground } from '@/components/playground';
 import * as StepsComponents from '@/components/steps';
 import type { CodeChildProps, PreProps, ShikiProps } from '@/types/index';
 
-type PageLike = {
-	url: string;
-	data: { title?: string; description?: string };
-};
+type Page = LoaderConfig['page'];
 
 function isNodeCodeChild(node: unknown): node is ReactElement<CodeChildProps> {
 	return isObject(node) && 'props' in node;
@@ -43,7 +41,7 @@ function extractTextFromHtml(html?: string | TrustedHTML): string {
 		.replace(/&amp;/g, '&');
 }
 
-export function getMDXComponents(components?: MDXComponents, pages: PageLike[] = []) {
+export function getMDXComponents(components?: MDXComponents, pages: Page[] = []) {
 	// biome-ignore lint/correctness/noComponentHookFactories: Need this inside this component
 	function Card({ href, title, description, ...props }: CardProps) {
 		const cleanHref = href?.split('#')[0]?.replace(/\/$/, '');
