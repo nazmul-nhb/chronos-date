@@ -195,7 +195,7 @@ export interface ChronosStatics {
 
 	/**
 	 * @static Returns the current date and time in a specified format in local time.
-	 * * Default format is dd, `mmm DD, YYYY HH:mm:ss` = `Sun, Apr 06, 2025 16:11:55`
+	 * * Default format is `dd, mmm DD, YYYY HH:mm:ss` = `Sun, Apr 06, 2025 16:11:55`
 	 * @param options - Configure format string and whether to format using utc offset.
 	 * @returns Formatted date string in desired format.
 	 */

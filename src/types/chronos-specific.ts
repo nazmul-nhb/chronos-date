@@ -244,8 +244,7 @@ export interface RelativeRangeOptions<F extends RangedChronosFormat = 'local'>
 
 /** Unified type that supports either a fixed or relative date range configuration. */
 export type WeekdayOptions<F extends RangedChronosFormat = 'local'> =
-	| RelativeRangeOptions<F>
-	| DateRangeOptions<F>;
+	RelativeRangeOptions<F> | DateRangeOptions<F>;
 
 /** The result type of `getDatesInRange` and `getDatesForDay` */
 export type DateRangeResult<F extends RangedChronosFormat = 'local'> = F extends ISODateFormat

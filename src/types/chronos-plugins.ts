@@ -229,5 +229,4 @@ export interface RelativeDateRange<F extends RangedChronosFormat = 'local'>
 
 /** - Unified type that supports either a fixed or relative date range configuration. */
 export type DatesInRangeOptions<F extends RangedChronosFormat = 'local'> =
-	| RangeWithDates<F>
-	| RelativeDateRange<F>;
+	RangeWithDates<F> | RelativeDateRange<F>;
