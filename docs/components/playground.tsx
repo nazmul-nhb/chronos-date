@@ -185,10 +185,6 @@ export function Playground({ code: initialCode }: PlaygroundProps) {
 							verticalScrollbarSize: 6,
 							horizontalScrollbarSize: 6,
 						},
-						// allowOverflow: false,
-						// hideCursorInOverviewRuler: true,
-						// fixedOverflowWidgets: true,
-						// overflowWidgetsDomNode: document.body,
 					}}
 				/>
 			</div>
@@ -208,8 +204,6 @@ export function Playground({ code: initialCode }: PlaygroundProps) {
 											light: 'horizon-bright',
 											dark: 'dracula',
 										},
-										structure: 'classic',
-										mergeWhitespaces: 'never',
 									}}
 									lang={isObject(output) || isArray(output) ? 'json' : 'text'}
 									code={

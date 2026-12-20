@@ -83,17 +83,17 @@
     "email": "nazmulnhb@gmail.com"
   },
   "license": "Apache-2.0",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
     "@types/node": "^26.6.12",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "nhb-scripts": "^1.9.2",
-    "toolbox-x": "2.7.0",
+    "toolbox-x": "2.8.0",
     "ts-morph": "^28.0.0",
-    "tsdown": "^0.23.10",
-    "typescript": "^7.0.2"
+    "tsdown": "^0.23.11",
+    "typescript": "^7.1.2"
   },
   "lint-staged": {
     "*.+((c|m)?js(x)?|(c|m)?ts(x)?)": [
@@ -183,6 +183,6 @@
     "./package.json": "./package.json"
   },
   "inlinedDependencies": {
-    "toolbox-x": "2.7.0"
+    "toolbox-x": "2.8.0"
   }
 }

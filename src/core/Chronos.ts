@@ -1686,14 +1686,29 @@ export class Chronos<Tz extends ChronosTimeZone = 'System'> {
 	}
 
 	/**
-	 * @static Returns the current date and time in a specified format in local time.
+	 * @static Returns the current date-time in a specified format in local time.
 	 * * Default format is `dd, mmm DD, YYYY HH:mm:ss` = `Sun, Apr 06, 2025 16:11:55`
 	 * @param options - Configure format string and whether to format using utc offset.
 	 * @returns Formatted date string in desired format.
 	 */
-	static today(options?: FormatOptions): string {
+	static today(options?: FormatOptions): string;
+
+	/**
+	 * @static Returns the current date-time as a new `Chronos` instance.
+	 * @remarks Equivalent to calling `new Chronos()`.
+	 */
+	static today(instance: true): Chronos<'System'>;
+
+	static today(options?: true | FormatOptions) {
+		const now = new Chronos();
+
+		if (options === true) {
+			return now;
+		}
+
 		const { format = 'dd, mmm DD, YYYY HH:mm:ss', useUTC = false } = options || {};
-		return new Chronos().#format(format, useUTC);
+
+		return now.#format(format, useUTC);
 	}
 
 	/**
@@ -1765,16 +1780,36 @@ export class Chronos<Tz extends ChronosTimeZone = 'System'> {
 	 * - `HH:mm:ss.mss+TimeZoneOffset(HH)` → e.g., `'14:50:00.800+06'`
 	 * - `HH:mm:ss.mss+TimeZoneOffset(HH:mm)` → e.g., `'14:50:00.800+06:30'`
 	 *
-	 * - *Input will default to today's date and assume local timezone if no offset is provided.*
+	 * @remarks *Input will default to today's date and assume local timezone if no offset is provided.*
 	 *
 	 * @param format - Format tokens accepted by {@link formatSafe()} method ({@link TimeOnlyFormat}) for time part only.
 	 *                 Default: `hh:mm:ss a` → 02:33:36 pm.
-	 * @returns Formatted time string in local (System) time.
+	 * @returns Formatted time string in local (System) timezone.
 	 */
 	static formatTimePart(time: string, format?: TimeOnlyFormat): string {
-		const timeWithDate = `${new Chronos().#format('YYYY-MM-DD')}T${_normalizeOffset(time)}`;
+		return new Chronos(Chronos.#isoString(time)).#format(format || 'hh:mm:ss a');
+	}
 
-		return new Chronos(timeWithDate).#format(format || 'hh:mm:ss a');
+	/**
+	 * @static Converts a time-only string into a `Chronos` instance.
+	 *
+	 * @param time - Time string to be converted. Supported formats include:
+	 * - `HH:mm` → e.g., `'14:50'`
+	 * - `HH:mm:ss` → e.g., `'14:50:00'`
+	 * - `HH:mm:ss.mss` → e.g., `'14:50:00.800'`
+	 * - `HH:mm+TimeZoneOffset(HH)` → e.g., `'14:50+06'`
+	 * - `HH:mm+TimeZoneOffset(HH:mm)` → e.g., `'14:50+06:00'`
+	 * - `HH:mm:ss+TimeZoneOffset(HH)` → e.g., `'14:50:00+06'`
+	 * - `HH:mm:ss+TimeZoneOffset(HH:mm)` → e.g., `'14:50:00+05:30'`
+	 * - `HH:mm:ss.mss+TimeZoneOffset(HH)` → e.g., `'14:50:00.800+06'`
+	 * - `HH:mm:ss.mss+TimeZoneOffset(HH:mm)` → e.g., `'14:50:00.800+06:30'`
+	 *
+	 * @remarks *Input will default to today's date and assume local timezone if no offset is provided.*
+	 *
+	 * @returns A `Chronos` instance from the provided time string in local (System) timezone.
+	 */
+	static fromPlainTime(time: string): Chronos<'System'> {
+		return new Chronos(Chronos.#isoString(time)).#withOrigin('fromPlainTime');
 	}
 
 	/**
@@ -2180,8 +2215,13 @@ export class Chronos<Tz extends ChronosTimeZone = 'System'> {
 		Chronos.use(plugin);
 	}
 
-	/** @static Ensures the input is a `Chronos` instance, creating one if necessary. */
+	/** @private Ensures the input is a `Chronos` instance, creating one if necessary. */
 	static #cast(date: ChronosInput): Chronos<ChronosTimeZone> {
 		return date instanceof Chronos ? date : new Chronos(date);
+	}
+
+	/** @private Converts a time string to standard ISO date-time string */
+	static #isoString(time: string): string {
+		return `${new Chronos().#format('YYYY-MM-DD')}T${_normalizeOffset(time)}`;
 	}
 }

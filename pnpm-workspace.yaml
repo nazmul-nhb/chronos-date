@@ -22,6 +22,6 @@ permissions:
     tsdown:
         skills: true
 
-skills:
-    dirs:
-        - .agents/skills
+# skills:
+#     dirs:
+#         - .agents/skills
