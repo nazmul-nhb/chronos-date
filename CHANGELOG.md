@@ -4,6 +4,13 @@ All notable changes to **chronos-date** will be documented in this file.
 
 > Auto-generated from git history using [changelog-maker](https://github.com/nodejs/changelog-maker).
 
+## [v2.8.11](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.8.11) — 2026-12-20
+
+[Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.8.10...v2.8.11)
+
+* \[[`0c88a815f1`](https://github.com/nazmul-nhb/chronos-date/commit/0c88a815f1)] - 🐛 fix(Chronos): added missing origin meta in static `today` method (Nazmul Hassan)
+* \[[`45e17949de`](https://github.com/nazmul-nhb/chronos-date/commit/45e17949de)] - 📚 docs: updated CHANGELOG.md for v2.8.10 (github-actions\[bot])
+
 ## [v2.8.10](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.8.10) — 2026-12-20
 
 [Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.8.1...v2.8.10)
