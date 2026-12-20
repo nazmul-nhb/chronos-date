@@ -1703,7 +1703,7 @@ export class Chronos<Tz extends ChronosTimeZone = 'System'> {
 		const now = new Chronos();
 
 		if (options === true) {
-			return now;
+			return now.#withOrigin('today');
 		}
 
 		const { format = 'dd, mmm DD, YYYY HH:mm:ss', useUTC = false } = options || {};
