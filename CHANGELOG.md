@@ -4,6 +4,15 @@ All notable changes to **chronos-date** will be documented in this file.
 
 > Auto-generated from git history using [changelog-maker](https://github.com/nodejs/changelog-maker).
 
+## [v2.8.10](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.8.10) — 2026-12-20
+
+[Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.8.1...v2.8.10)
+
+* \[[`26bb36bdb8`](https://github.com/nazmul-nhb/chronos-date/commit/26bb36bdb8)] - 🔖 release(v2.8.10): ready to publish (Nazmul Hassan)
+* \[[`4584e2293f`](https://github.com/nazmul-nhb/chronos-date/commit/4584e2293f)] - 📚 docs: added docs for `fromPlainTime` and overload of `today` methods (Nazmul Hassan)
+* \[[`272e82eefd`](https://github.com/nazmul-nhb/chronos-date/commit/272e82eefd)] - ✨ feat: added new `fromPlainTime` static method, added new overload for static `today` method and updated deps (Nazmul Hassan)
+* \[[`0de40a8c73`](https://github.com/nazmul-nhb/chronos-date/commit/0de40a8c73)] - 📚 docs: updated CHANGELOG.md for v2.8.1 (github-actions\[bot])
+
 ## [v2.8.1](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.8.1) — 2026-12-13
 
 [Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.8.0...v2.8.1)
