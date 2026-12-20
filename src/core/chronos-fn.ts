@@ -127,6 +127,7 @@ function _isChronosStaticKey(prop: PropertyKey): prop is ChronosStaticKey {
  * chronos.tomorrow(): Chronos;
  * chronos.yesterday(): Chronos;
  * chronos.today(options?: FormatOptions): string;
+ * chronos.today(instance: true): Chronos;
  * chronos.with(options: ChronosWithOptions): Chronos;
  * chronos.parse(dateStr: string, format: string): Chronos;
  * chronos.utc(dateLike: ChronosInput): Chronos;
@@ -142,6 +143,7 @@ function _isChronosStaticKey(prop: PropertyKey): prop is ChronosStaticKey {
  * chronos.serialize(chronos: SerializableChronos, space?: Space): string;
  * chronos.deserialize(serialized: string): Chronos;
  * chronos.formatTimePart(time: string, format?: TimeParts): string;
+ * chronos.fromPlainTime(time: string): Chronos;
  * chronos.getDatesForDay(day: WeekDay, options?: WeekdayOptions): ISODateTimeString[];
  * chronos.use(plugin: ChronosPlugin): void;
  * chronos.register(plugin: ChronosPlugin): void;

@@ -194,12 +194,18 @@ export interface ChronosStatics {
 	with(options: ChronosWithOptions): Chronos;
 
 	/**
-	 * @static Returns the current date and time in a specified format in local time.
+	 * @static Returns the current date-time in a specified format in local time.
 	 * * Default format is `dd, mmm DD, YYYY HH:mm:ss` = `Sun, Apr 06, 2025 16:11:55`
 	 * @param options - Configure format string and whether to format using utc offset.
 	 * @returns Formatted date string in desired format.
 	 */
 	today(options?: FormatOptions): string;
+
+	/**
+	 * @static Returns the current date-time as a new `Chronos` instance.
+	 * @remarks Equivalent to calling `new Chronos()`.
+	 */
+	today(instance: true): Chronos<'System'>;
 
 	/**
 	 * @static Returns a new `Chronos` instance representing yesterday's date.
@@ -248,13 +254,33 @@ export interface ChronosStatics {
 	 * - `HH:mm:ss.mss+TimeZoneOffset(HH)` → e.g., `'14:50:00.800+06'`
 	 * - `HH:mm:ss.mss+TimeZoneOffset(HH:mm)` → e.g., `'14:50:00.800+06:30'`
 	 *
-	 * - *Input will default to today's date and assume local timezone if no offset is provided.*
+	 * @remarks *Input will default to today's date and assume local timezone if no offset is provided.*
 	 *
 	 * @param format - Format tokens accepted by {@link formatSafe()} method ({@link TimeOnlyFormat}) for time part only.
 	 *                 Default: `hh:mm:ss a` → 02:33:36 pm.
-	 * @returns Formatted time string in local (System) time.
+	 * @returns Formatted time string in local (System) timezone.
 	 */
 	formatTimePart(time: string, format?: TimeOnlyFormat): string;
+
+	/**
+	 * @static Converts a time-only string into a `Chronos` instance.
+	 *
+	 * @param time - Time string to be converted. Supported formats include:
+	 * - `HH:mm` → e.g., `'14:50'`
+	 * - `HH:mm:ss` → e.g., `'14:50:00'`
+	 * - `HH:mm:ss.mss` → e.g., `'14:50:00.800'`
+	 * - `HH:mm+TimeZoneOffset(HH)` → e.g., `'14:50+06'`
+	 * - `HH:mm+TimeZoneOffset(HH:mm)` → e.g., `'14:50+06:00'`
+	 * - `HH:mm:ss+TimeZoneOffset(HH)` → e.g., `'14:50:00+06'`
+	 * - `HH:mm:ss+TimeZoneOffset(HH:mm)` → e.g., `'14:50:00+05:30'`
+	 * - `HH:mm:ss.mss+TimeZoneOffset(HH)` → e.g., `'14:50:00.800+06'`
+	 * - `HH:mm:ss.mss+TimeZoneOffset(HH:mm)` → e.g., `'14:50:00.800+06:30'`
+	 *
+	 * @remarks *Input will default to today's date and assume local timezone if no offset is provided.*
+	 *
+	 * @returns A `Chronos` instance from the provided time string in local (System) timezone.
+	 */
+	fromPlainTime(time: string): Chronos<'System'>;
 
 	/**
 	 * @static Returns ISO date strings for each occurrence of a weekday from today, spanning a relative time range.

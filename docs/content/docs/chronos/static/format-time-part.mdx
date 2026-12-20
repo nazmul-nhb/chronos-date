@@ -41,8 +41,8 @@ static formatTimePart(time: string, format?: TimeOnlyFormat): string
 import { Chronos } from 'chronos-date';
 
 console.log(Chronos.formatTimePart('14:50')); 
-// "02:50:00 pm"
+// "02:50:00 pm" always in local timezone
 
 console.log(Chronos.formatTimePart('14:50:00.800+05:30', 'HH:mm:ss'));
-// "15:20:00"
+// "15:20:00" IST for equivalent local timezone
 ```

@@ -1,21 +1,23 @@
 ---
 title: today
-description: Returns the current date and time in a specified format in local time.
+description: Returns the current date-time in a specified format or Chronos instance in local timezone.
 ---
 
 ## `today()`
 
-Returns the current date and time in a specified format in local time.
+Returns the current date-time in a specified format or `Chronos` instance in local timezone.
 
 ### Signature
 
 ```ts
 static today(options?: FormatOptions): string
+static today(instance: true): Chronos<'System'>
 ```
 
 ### Parameters
 
 - `options`: Formatting options
+- `instance`: Whether to return a `Chronos` instance
 
 ```ts
 interface FormatOptions {
@@ -27,6 +29,7 @@ interface FormatOptions {
 ### Return Type
 
 `string` - Formatted current date
+`Chronos` - A new `Chronos` instance in local timezone
 
 ### Example
 
@@ -35,4 +38,5 @@ import { Chronos } from 'chronos-date';
 
 console.log(Chronos.today({format: 'YYYY-MM-DD'})); 
 console.log(Chronos.today({format: 'ddd, mmm DD, YYYY'}));
+console.log(Chronos.today(true).serialize(2));
 ```

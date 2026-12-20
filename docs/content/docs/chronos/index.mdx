@@ -407,10 +407,11 @@ console.log(custom.$tzTracker); // → "Asia/Kolkata"
     | [min()](./chronos/static/min)                            | Returns earliest `Chronos`.                                            |
     | [max()](./chronos/static/max)                            | Returns latest `Chronos`.                                              |
     | [clamp()](./chronos/static/clamp)                        | Restricts a date to a specified range                                  |
-    | [today()](./chronos/static/today)                        | Returns the current date and time in a specified format in local time. |
+    | [today()](./chronos/static/today)                        | Returns the current date-time in a specified format in local timezone. |
     | [tomorrow()](./chronos/static/tomorrow)                  | Returns a new `Chronos` instance representing tomorrow's date.         |
     | [yesterday()](./chronos/static/yesterday)                | Returns a new `Chronos` instance representing yesterday's date.        |
     | [formatTimePart()](./chronos/static/format-time-part)    | Formats a time-only string into a formatted time string.               |
+    | [fromPlainTime()](./chronos/static/from-plain-time)      | Converts a time-only string into a `Chronos` instance.                 |
     | [getDatesForDay()](./chronos/static/get-dates-for-day)   | Returns ISO date strings for each occurrence of a weekday.             |
     | [isLeapYear()](./chronos/static/is-leap-year)            | Checks if the year in the date or year (from 0 - 9999) is a leap year. |
     | [isValidChronos()](./chronos/static/is-valid-chronos)    | Checks if the given value is an instance of `Chronos`.                 |
