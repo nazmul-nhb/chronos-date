@@ -257,14 +257,7 @@ export interface TimeZoneDetails {
 
 /** Name of time unit from `year` to `millisecond` */
 export type TimeUnit =
-	| 'year'
-	| 'month'
-	| 'day'
-	| 'week'
-	| 'hour'
-	| 'minute'
-	| 'second'
-	| 'millisecond';
+	'year' | 'month' | 'day' | 'week' | 'hour' | 'minute' | 'second' | 'millisecond';
 
 /** Name of time unit from `year` to `millisecond`, excluding `week` */
 export type FromNowUnit = Exclude<TimeUnit, 'week'>;
@@ -286,19 +279,11 @@ export type TimeUnitValue<Unit extends TimeUnit> = Unit extends 'month'
 
 /** Unit suffix for {@link Date} getter methods (e.g., `'FullYear'` in `'getFullYear'`, `'Month'` in `'getMonth'` etc.). */
 export type $DateUnit =
-	| 'FullYear'
-	| 'Month'
-	| 'Day'
-	| 'Date'
-	| 'Hours'
-	| 'Minutes'
-	| 'Seconds'
-	| 'Milliseconds';
+	'FullYear' | 'Month' | 'Day' | 'Date' | 'Hours' | 'Minutes' | 'Seconds' | 'Milliseconds';
 
 /** `BCP47` locale string or {@link Intl.Locale} object that contain one or more language or locale tags */
 export type $LocalArguments =
-	| LooseLiteral<LocaleCode | Split<LocaleCode, '-'>[0]>
-	| Intl.Locale;
+	LooseLiteral<LocaleCode | Split<LocaleCode, '-'>[0]> | Intl.Locale;
 
 /** `BCP47` locale string, array of locale strings, {@link Intl.Locale} object, or array of {@link Intl.Locale} objects that contain one or more language or locale tags. */
 export type LocalesArguments = $LocalArguments | $LocalArguments[];

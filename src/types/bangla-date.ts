@@ -24,12 +24,7 @@ export type BanglaMonth = $BnOnes | $BnOnesPadded | '১০' | '১১' | '১�
 
 /** Bangla date of month from `১-৩১` */
 export type BanglaDate =
-	| $BnOnes
-	| $BnOnesPadded
-	| `১${BanglaDigit}`
-	| `২${BanglaDigit}`
-	| '৩০'
-	| '৩১';
+	$BnOnes | $BnOnesPadded | `১${BanglaDigit}` | `২${BanglaDigit}` | '৩০' | '৩১';
 
 export type $BnYearPadded = Repeat<BanglaDigit, 4>;
 export type $BnMonthPadded = $BnOnesPadded | '১০' | '১১' | '১২';

@@ -1328,7 +1328,7 @@ export class Chronos<Tz extends ChronosTimeZone = 'System'> {
 
 	/**
 	 * @instance Calculates the week number of the year based on custom week start.
-	 * @param weekStartsOn Optional: Day the week starts on (0 = Sunday, 1 = Monday). Default is `0`. Applicable when {@link unit} is `'week'`.
+	 * @param weekStartsOn Optional: Day the week starts on (0 = Sunday, 1 = Monday). Default is `0`.
 	 * @returns Week number (1-53).
 	 */
 	getWeekOfYear(weekStartsOn: Enumerate<7> = 0): NumberRange<1, 53> {
