@@ -4,6 +4,13 @@ All notable changes to **chronos-date** will be documented in this file.
 
 > Auto-generated from git history using [changelog-maker](https://github.com/nodejs/changelog-maker).
 
+## [v2.8.14](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.8.14) — 2026-12-26
+
+[Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.8.11...v2.8.14)
+
+* \[[`77a7be0b5a`](https://github.com/nazmul-nhb/chronos-date/commit/77a7be0b5a)] - 🛠️ chore(docs): updated tsdoc and deps (Nazmul Hassan)
+* \[[`c911f2f45e`](https://github.com/nazmul-nhb/chronos-date/commit/c911f2f45e)] - 📚 docs: updated CHANGELOG.md for v2.8.11 (github-actions\[bot])
+
 ## [v2.8.11](https://github.com/nazmul-nhb/chronos-date/releases/tag/v2.8.11) — 2026-12-20
 
 [Compare changes](https://github.com/nazmul-nhb/chronos-date/compare/v2.8.10...v2.8.11)
